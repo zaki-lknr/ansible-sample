@@ -6,5 +6,9 @@
   tasks:
   - name: awx_job_launch_type
     debug:
-      msg: "{{ awx_job_launch_type | default('not defined') }}"
+      msg: "{{ awx_job_launch_type | default('awx_job_launch_type is not defined') }}"
     # https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.7/develop-ref_controller_job_template_variables
+
+  - name: awx_schedule_id
+    debug:
+      msg: "{{ awx_schedule_id | default('awx_schedule_id is not defined') }}"
