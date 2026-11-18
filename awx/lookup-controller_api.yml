@@ -7,3 +7,13 @@
       debug:
         msg: "{{ item }}"
       loop: "{{ lookup('awx.awx.controller_api', 'job_templates') }}"
+
+    - name: get template with query
+      debug:
+        msg: "{{ a }}"
+      vars:
+        a: "{{ lookup('awx.awx.controller_api', 'job_templates',
+                        query_params={ 'organization': 1}
+                      ) }}"
+
+                        # query_params={ 'summary_fields': { 'organization': { 'name': 'Default'}}}
