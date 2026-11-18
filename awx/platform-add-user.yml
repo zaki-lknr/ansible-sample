@@ -2,6 +2,11 @@
 - hosts: localhost
   gather_facts: false
   name: AAP sample
+  vars:
+    username: zaki2
+    password: curry_tabetai
+    email: zaki@example.org
+    organization: Default
 
   collections:
   - ansible.platform
