@@ -1,0 +1,10 @@
+---
+- name: awx_*** values sample
+  hosts: all
+  gather_facts: false
+
+  tasks:
+  - name: awx_job_launch_type
+    debug:
+      msg: "{{ awx_job_launch_type | default('not defined') }}"
+    # https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.7/develop-ref_controller_job_template_variables
