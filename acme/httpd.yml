@@ -111,6 +111,8 @@
       account_key_src: "/etc/pki/tls/certs/{{ server_fqdn }}/account.key"
       csr: "/etc/pki/tls/certs/{{ server_fqdn }}/{{ server_fqdn }}.csr"
       dest: "/etc/pki/tls/certs/{{ server_fqdn }}/{{ server_fqdn }}.crt"
+      fullchain_dest: "/etc/pki/tls/certs/{{ server_fqdn }}/{{ server_fqdn }}-fullchain.crt"
+      chain_dest: "/etc/pki/tls/certs/{{ server_fqdn }}/{{ server_fqdn }}-intermediate.crt"
       data: "{{ acme_challenge }}"
 
   - name: replace ssl.conf configure
@@ -128,7 +130,8 @@
       replace: "\\1 {{ item.file }}"
     loop:
       - key: SSLCertificateFile
-        file: "/etc/pki/tls/certs/{{ server_fqdn }}/{{ server_fqdn }}.crt"
+        file: "/etc/pki/tls/certs/{{ server_fqdn }}/{{ server_fqdn }}-fullchain.crt"
+        # file: "/etc/pki/tls/certs/{{ server_fqdn }}/{{ server_fqdn }}-intermediate.crt" # NG
       - key: SSLCertificateKeyFile
         file: "/etc/pki/tls/certs/{{ server_fqdn }}/{{ server_fqdn }}.key"
 
